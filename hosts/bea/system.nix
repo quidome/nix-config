@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  pkgsUnstable,
+  ...
+}: {
   imports = [
     ./disk-config.nix
     ./vars.nix
@@ -46,6 +50,7 @@
 
     # multimedia
     obs-studio
+    pkgsUnstable.iptvnator
     # obs-studio-plugins
 
     # heroic
