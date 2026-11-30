@@ -15,7 +15,7 @@ in {
       fzf = {
         enable = true;
         enableZshIntegration = true;
-        historyWidgetOptions = [
+        historyWidget.options = [
           "--height 40%"
           "--layout=reverse"
           "--border"
