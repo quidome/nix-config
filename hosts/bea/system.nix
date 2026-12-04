@@ -14,7 +14,6 @@
       availableKernelModules = ["r8169"];
       network.enable = true;
       systemd = {
-        enable = true;
         network = {
           enable = true;
           networks."10-enp42s0" = {
