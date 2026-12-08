@@ -7,6 +7,14 @@ operator does not have to do; such steps are written as "continues" or "stays".
 Use the journeys as a test: after a change to a desktop, walk through each journey. The result is
 "works" or "breaks at step N". Update this file when a need changes.
 
+## What matters most
+1. **No repeated tasks.** Settings such as screen layouts come from the repository, not from the
+   operator's hands. A rebuild or a desktop upgrade must not ask for them again.
+2. **Keyboard first.** Each common task has a key: start an app, switch screen layout, move and
+   tile windows, lock, screenshot, make notifications quiet.
+3. **Browser and terminal.** Most work happens in Firefox and Ghostty, so the journeys "do focused
+   work" and "join a video call" must always work.
+
 ## Places and devices
 - **Laptops** (`nimbus`, `truce`) are mobile: connected to the workplace or not.
 - **Desktop** (`bea`) stays at the workplace. It has two screens: the **big screen** for desktop
