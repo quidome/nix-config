@@ -49,8 +49,8 @@ Inputs: `nixpkgs` (stable release), `unstable` (for single packages, passed as `
 | `scripts/` | The leak guard and its tests, run as flake checks (`leak-guard`, `leak-guard-test`) | `.gitattributes` |
 | `live-image/` | Install images: base (ssh keys, sshd, nmtui) and a bcachefs variant | `modules/shared` |
 
-Hosts now: `nimbus` (laptop, niri), `bea` (desktop, GNOME), `truce` (laptop, Plasma, the default:
-it does not set `gui`).
+Hosts now: `nimbus` (laptop, GNOME), `bea` (desktop, GNOME), `truce` (laptop, GNOME; not
+installed from this repository now, it runs another Linux distribution). No host runs niri now.
 
 ## Patterns to follow
 - **A host chooses, modules implement.** `hosts/<host>/shared.nix` sets only `settings.*`. A host
