@@ -1,7 +1,7 @@
 {
   settings = {
     formFactor = "laptop";
-    gui = "gnome";
+    gui = "niri";
     roles = {
       dev.enable = true;
       gaming.enable = true;
