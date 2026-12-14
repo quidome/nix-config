@@ -52,7 +52,9 @@ in {
   config = lib.mkIf enabled {
     home.file = {
       ".config/input-remapper-2/config.json".text = builtins.toJSON {
-        version = "2.2.0";
+        # Must match the package, or input-remapper tries to rewrite this
+        # read-only file and autoload fails.
+        inherit (pkgs.input-remapper) version;
         autoload.${microsoft} = "right-handed";
       };
 
