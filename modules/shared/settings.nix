@@ -39,5 +39,15 @@
       media.enable = lib.mkEnableOption "video editing, 3D modelling and printing tools";
       gaming.enable = lib.mkEnableOption "games";
     };
+
+    inputRemapper.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Enable input-remapper for per-mouse overrides on GNOME and niri.
+        This is opt-in because the service runs as a root-owned system daemon
+        and can inject global input. Plasma does this per device itself.
+      '';
+    };
   };
 }
