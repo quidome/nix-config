@@ -1,7 +1,7 @@
 {
   settings = {
     formFactor = "desktop";
-    gui = "gnome";
+    gui = "niri";
     inputRemapper.enable = true;
     roles = {
       dev.enable = true;
