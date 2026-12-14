@@ -73,6 +73,20 @@
     # Disable secondary interface to prevent IPv6 routing conflicts
     interfaces.enp47s0f3u3u3.useDHCP = false;
     networkmanager.unmanaged = ["enp47s0f3u3u3"];
+
+  # Second partition of the Windows install ("Extra Disk").
+  fileSystems."/mnt/extra" = {
+    device = "/dev/disk/by-uuid/96EED7D5EED7ABAD";
+    fsType = "ntfs3";
+    options = [
+      "nofail"
+      "x-systemd.automount"
+      "uid=1000"
+      "gid=100"
+      "umask=022"
+      "windows_names"
+      "noatime"
+    ];
   };
 
   time.hardwareClockInLocalTime = true;
