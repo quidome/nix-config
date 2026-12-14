@@ -29,7 +29,11 @@
     mkPkgs = nixpkgs:
       import nixpkgs {
         inherit system;
-        config.allowUnfree = true;
+        config = {
+          allowUnfree = true;
+          # Marked insecure only for private repos (unencrypted node traffic); used for public `rad clone`.
+          permittedInsecurePackages = ["radicle-node-1.10.3"];
+        };
       };
 
     pkgs = mkPkgs inputs.nixpkgs;

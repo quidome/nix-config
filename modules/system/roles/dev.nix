@@ -17,6 +17,7 @@ in {
         gitui
         lazygit
         mani
+        radicle-node
 
         # devops tooling
         cilium-cli
@@ -34,9 +35,11 @@ in {
         lazydocker
 
         # languages and linters
+        gcc
         ktlint
         pandoc
         python3
+        rustup
         shellcheck
         temurin-bin-21
         yamllint
