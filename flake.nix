@@ -16,6 +16,9 @@
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
+    # PengVIn launcher, served over HTTPS by a public Radicle seed (Nix cannot read rad:// URLs).
+    pengvin.url = "git+https://iris.radicle.xyz/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git";
+
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,6 +1,7 @@
 {
   pkgs,
   pkgsUnstable,
+  pengvin,
   ...
 }: {
   imports = [
@@ -56,6 +57,7 @@
     mangohud
     lutris
     gogdl
+    pengvin.packages.${pkgs.stdenv.hostPlatform.system}.default
     itch
     mesa-demos
     vulkan-tools
