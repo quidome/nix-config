@@ -44,6 +44,7 @@
     # zfs
 
     discord
+    unzip
 
     # devops
     postgresql

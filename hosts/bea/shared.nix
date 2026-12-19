@@ -1,8 +1,7 @@
 {
   settings = {
     formFactor = "desktop";
-    gui = "niri";
-    inputRemapper.enable = true;
+    gui = "plasma";
     roles = {
       dev.enable = true;
       gaming.enable = true;
