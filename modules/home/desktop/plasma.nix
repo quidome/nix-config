@@ -15,7 +15,21 @@ in {
     programs.plasma = {
       enable = true;
       workspace.colorScheme = colorScheme;
-      configFile.kdeglobals.KDE.AnimationDurationFactor = 0.25;
+      workspace.splashScreen.theme = "None";
+      configFile.kdeglobals.KDE.AnimationDurationFactor = 0.75;
+      configFile.kwinrc = {
+        # No screen edge actions: 9 means "no action"; overview on the top-left corner is the only default.
+        "Effect-overview".BorderActivate = 9;
+        Windows.FocusPolicy = "FocusFollowsMouse";
+        TabBox = {
+          LayoutName = "big_icons";
+          HighlightWindows = false;
+        };
+      };
+      input.keyboard = {
+        repeatDelay = 300;
+        repeatRate = 30;
+      };
     };
   };
 }
