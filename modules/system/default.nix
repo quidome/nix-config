@@ -4,6 +4,7 @@
 
     ./desktop
     ./profiles
+    ./programs
     ./roles
     ./services
   ];

@@ -1,7 +1,6 @@
 {
   pkgs,
   pkgsUnstable,
-  pengvin,
   ...
 }: {
   imports = [
@@ -9,6 +8,8 @@
     ./vars.nix
     ./hardware-configuration.nix
   ];
+
+  settings.pengvin.enable = true;
 
   boot = {
     initrd = {
@@ -58,7 +59,6 @@
     mangohud
     lutris
     gogdl
-    pengvin.packages.${pkgs.stdenv.hostPlatform.system}.default
     itch
     mesa-demos
     vulkan-tools
