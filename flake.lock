@@ -6,11 +6,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798084898,
-        "narHash": "sha256-Ztv4tcifZcam+a2qGNeJLWXaCfAYe+FKeMT93eXHAXs=",
+        "lastModified": 1798133110,
+        "narHash": "sha256-qrPO6CJqIOCipTU0kNxZoFE9YNwmC+EI1GQHPbYUCCQ=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "474379da59b9ff0a2cdeadc64eabdc738071cfd0",
+        "rev": "72d81fd7fd858478ac46857caa01696ffc5c88d7",
         "type": "github"
       },
       "original": {
@@ -134,11 +134,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798121337,
-        "narHash": "sha256-H+vrDyFe9VSfEElXqvEBF6g2QvTl0QD7+brcWoZoLyg=",
+        "lastModified": 1798136558,
+        "narHash": "sha256-popOdapI92BXqN5KuXFzuD4vIRCONg0erSgbWeuyQ1w=",
         "ref": "refs/heads/main",
-        "rev": "789ee140fe5e85ee299466309e2036eb356c01b4",
-        "revCount": 27,
+        "rev": "d3d6687c86508514d4ecc9861c2f8fd6825ef52e",
+        "revCount": 28,
         "type": "git",
         "url": "https://iris.radicle.xyz/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git"
       },
@@ -220,11 +220,11 @@
     },
     "unstable": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
