@@ -1,7 +1,7 @@
 {
   settings = {
     formFactor = "desktop";
-    gui = "plasma";
+    gui = "gnome";
     roles = {
       dev.enable = true;
       gaming.enable = true;
