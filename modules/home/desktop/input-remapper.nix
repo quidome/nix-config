@@ -107,7 +107,9 @@ in {
         Unit = {
           Description = "Retry input-remapper autoload for newly available devices";
           Requires = ["input-remapper-autoload.service"];
-          After = ["input-remapper-autoload.service"];
+          # Without graphical-session.target here, systemd orders the target
+          # after this timer. That makes a cycle, and autoload never starts.
+          After = ["graphical-session.target" "input-remapper-autoload.service"];
           PartOf = ["graphical-session.target"];
         };
         Timer = {
