@@ -3,14 +3,15 @@
     "claude-code": {
       "inputs": {
         "nixpkgs": "nixpkgs",
+        "nixpkgs-darwin": "nixpkgs-darwin",
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798133110,
-        "narHash": "sha256-qrPO6CJqIOCipTU0kNxZoFE9YNwmC+EI1GQHPbYUCCQ=",
+        "lastModified": 1798285335,
+        "narHash": "sha256-sYEvGaoYXOkIWXI56mvU9YxWVBmesPka77itgmaxVgI=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "72d81fd7fd858478ac46857caa01696ffc5c88d7",
+        "rev": "5b23ed7550e2d6bcb9eeac9d982f8a31a76b715c",
         "type": "github"
       },
       "original": {
@@ -96,6 +97,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-darwin": {
+      "locked": {
+        "lastModified": 1797947480,
+        "narHash": "sha256-69EC7TVVxw7qiewRNcHB+alapnM32C/CPWJJsv3GmgM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "259ae4a2cbbd8d2a49f6111f56912a95e7159438",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797992934,
@@ -134,11 +151,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798136558,
-        "narHash": "sha256-popOdapI92BXqN5KuXFzuD4vIRCONg0erSgbWeuyQ1w=",
+        "lastModified": 1798269965,
+        "narHash": "sha256-n789cvslCxldicGaVO4IELAYph62Z7TET1Qqna0jl5E=",
         "ref": "refs/heads/main",
-        "rev": "d3d6687c86508514d4ecc9861c2f8fd6825ef52e",
-        "revCount": 28,
+        "rev": "868b0c824a88fde6517187d9b02a0397a2e3ffbc",
+        "revCount": 30,
         "type": "git",
         "url": "https://iris.radicle.xyz/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git"
       },
