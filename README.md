@@ -20,7 +20,7 @@ just switch
 ## macOS
 
 The MacBook (`neo`) uses nix-darwin, with home-manager for the few programs its host file
-picks (now helix); the other dotfiles stay with chezmoi.
+picks (now helix and zellij); the other dotfiles stay with chezmoi.
 Determinate Nix manages Nix itself. The first switch runs nix-darwin from the flake:
 
 ```sh

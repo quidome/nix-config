@@ -25,7 +25,7 @@ flake.nix ── mkHost user host
 macOS hosts use a second, much smaller builder: `mkDarwinHost user host` builds a nix-darwin
 configuration (`darwinConfigurations`) from `hosts/<host>/system.nix`, with home-manager as a
 nix-darwin module. Home-manager loads only `modules/home/settings.nix` and `hosts/<host>/home.nix`,
-which imports the single program modules the host wants (now: helix). The other dotfiles on macOS
+which imports the single program modules the host wants (now: helix, zellij). The other dotfiles on macOS
 stay with chezmoi, which skips the files home-manager owns (`.chezmoiignore` in the dotfiles repo).
 Determinate Nix manages Nix itself there, so the host sets `nix.enable = false`.
 
@@ -59,7 +59,7 @@ Inputs: `nixpkgs` (stable release), `unstable` (for single packages, passed as `
 
 Hosts now: `nimbus` (laptop, GNOME), `bea` (desktop, GNOME), `truce` (laptop, GNOME; not
 installed from this repository now, it runs another Linux distribution), and `neo` (MacBook,
-nix-darwin: Touch ID for `sudo`; home-manager for helix only). No host runs niri now.
+nix-darwin: Touch ID for `sudo`; home-manager for helix and zellij only). No host runs niri now.
 
 ## Patterns to follow
 - **A host chooses, modules implement.** `hosts/<host>/shared.nix` sets only `settings.*`. A host
