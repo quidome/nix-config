@@ -9,6 +9,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.delta = {
       enable = true;
+      enableGitIntegration = true;
       options = {
         syntax-theme = "Catppuccin ${c.flavorTitle}";
         light = config.settings.theme == "light";
