@@ -17,6 +17,17 @@ Or using the justfile shorthand:
 just switch
 ```
 
+## macOS
+
+The MacBook (`neo`) uses nix-darwin for system settings only; dotfiles stay with chezmoi.
+Determinate Nix manages Nix itself. The first switch runs nix-darwin from the flake:
+
+```sh
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#neo
+```
+
+After that, `just switch` works on the Mac too.
+
 ## Live cd
 
 Ran from the root of this repo.

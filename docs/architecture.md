@@ -22,11 +22,16 @@ flake.nix ── mkHost user host
                     └─ hosts/<host>/home.nix        host-only user config
 ```
 
+macOS hosts use a second, much smaller builder: `mkDarwinHost host` builds a nix-darwin
+configuration (`darwinConfigurations`) from `hosts/<host>/system.nix` alone. It uses none of the
+shared modules and no home-manager; the user's dotfiles on macOS stay with chezmoi for now.
+Determinate Nix manages Nix itself there, so the host sets `nix.enable = false`.
+
 The host's choices are read twice, once by the system and once by home-manager, so both sides
 see the same `settings.*` values.
 
 Inputs: `nixpkgs` (stable release), `unstable` (for single packages, passed as `pkgsUnstable`),
-`home-manager` (matching release), `disko`, `claude-code`, `nix-index-database`, `plasma-manager` (Plasma user settings, home-manager module). One `pkgs` set for
+`home-manager` (matching release), `nix-darwin` (matching release, macOS hosts only), `disko`, `claude-code`, `nix-index-database`, `plasma-manager` (Plasma user settings, home-manager module). One `pkgs` set for
 `x86_64-linux`, with unfree packages allowed. All hosts use the same user, passed to modules as `desktopUser`.
 
 ## Layers and modules
@@ -51,7 +56,8 @@ Inputs: `nixpkgs` (stable release), `unstable` (for single packages, passed as `
 | `live-image/` | Install images: base (ssh keys, sshd, nmtui) and a bcachefs variant | `modules/shared` |
 
 Hosts now: `nimbus` (laptop, GNOME), `bea` (desktop, GNOME), `truce` (laptop, GNOME; not
-installed from this repository now, it runs another Linux distribution). No host runs niri now.
+installed from this repository now, it runs another Linux distribution), and `neo` (MacBook,
+nix-darwin, system settings only: Touch ID for `sudo`). No host runs niri now.
 
 ## Patterns to follow
 - **A host chooses, modules implement.** `hosts/<host>/shared.nix` sets only `settings.*`. A host

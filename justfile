@@ -20,7 +20,13 @@ plan HOST=current_host:
 
 # Build host configuration without activating it
 build HOST=current_host:
-  nixos-rebuild --flake .#{{HOST}} build
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [ "$(uname -s)" = "Darwin" ]; then
+    nix build .#darwinConfigurations.{{HOST}}.system
+  else
+    nixos-rebuild --flake .#{{HOST}} build
+  fi
 
 # Garbage-collect generations older than 14 days (local or remote); OPTS="-d" removes all
 gc HOST=current_host OPTS="--delete-older-than 14d":
@@ -124,6 +130,26 @@ host HOST ACTION="switch":
 
   local_host="{{current_host}}"
   target_host="{{HOST}}"
+
+  # macOS hosts (nix-darwin): local only, no boot action.
+  if [ "$(uname -s)" = "Darwin" ]; then
+    case "{{ACTION}}" in
+      apply|switch)
+        if command -v darwin-rebuild >/dev/null; then
+          sudo darwin-rebuild switch --flake .#{{HOST}}
+        else
+          sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#{{HOST}}
+        fi
+        ;;
+      dry-activate) nix build .#darwinConfigurations.{{HOST}}.system --dry-run ;;
+      *)
+        echo "Unknown host action on macOS: {{ACTION}}" >&2
+        echo "Use: switch | dry-activate" >&2
+        exit 1
+        ;;
+    esac
+    exit 0
+  fi
 
   case "{{ACTION}}" in
     apply|switch) action=switch ;;

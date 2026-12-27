@@ -1,5 +1,5 @@
 {
-  description = "quidome's linux nix flake";
+  description = "quidome's nix flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
@@ -7,6 +7,9 @@
 
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -83,6 +86,12 @@
           }
         ];
       };
+
+    # macOS hosts: system settings only; dotfiles stay with chezmoi for now.
+    mkDarwinHost = host:
+      inputs.nix-darwin.lib.darwinSystem {
+        modules = [./hosts/${host}/system.nix];
+      };
   in {
     formatter.${system} = pkgs.alejandra;
 
@@ -119,6 +128,10 @@
         ${leakGuardTest}/bin/leak-guard-test ${leakGuard}/bin/leak-guard
         touch $out
       '';
+    };
+
+    darwinConfigurations = {
+      neo = mkDarwinHost "neo";
     };
 
     nixosConfigurations = {
