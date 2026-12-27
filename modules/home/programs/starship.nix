@@ -4,9 +4,15 @@
   ...
 }: let
   cfg = config.programs.starship;
+  c = import ../theme/palette.nix config.settings.theme;
 in {
   config.programs.starship = lib.mkIf cfg.enable {
     settings = {
+      # Starship ignores a style with an unknown color name. Only peach is
+      # defined here; the other colors come from the terminal.
+      palette = "catppuccin";
+      palettes.catppuccin.peach = "#${c.peach}";
+
       format = "$hostname$directory$nix_shell$git_branch$git_commit$git_status$fill$golang$java$kotlin$nodejs$php$python$ruby$rust$kubernetes$line_break$status$character";
       fill.symbol = " ";
 
@@ -26,7 +32,7 @@ in {
         format = "[$path[$read_only]($read_only_style)]($style) ";
         repo_root_format = "[$before_root_path]($style)[$repo_root]($repo_root_style)[$path[$read_only]($read_only_style)]($style) ";
         style = "bold blue";
-        repo_root_style = "bold mauve";
+        repo_root_style = "bold peach";
       };
 
       git_status = {
