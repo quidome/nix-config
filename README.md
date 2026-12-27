@@ -20,7 +20,7 @@ just switch
 ## macOS
 
 The MacBook (`neo`) uses nix-darwin, with home-manager for the few programs its host file
-picks (now Ghostty, the GPG agent, helix, starship and zellij); the other dotfiles stay with chezmoi.
+picks (now Ghostty, the GPG agent, helix, starship, zellij and zsh); the other dotfiles stay with chezmoi.
 Determinate Nix manages Nix itself. The first switch runs nix-darwin from the flake:
 
 ```sh
