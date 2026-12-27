@@ -8,12 +8,7 @@
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 in {
   config = lib.mkIf cfg.enable {
-    home = {
-      file.".env.d/70-dev.sh".source = ./zsh/dev.sh;
-      sessionVariables = lib.mkIf isDarwin {
-        HOMEBREW_BUNDLE_FILE = "${config.xdg.configHome}/homebrew/bundle";
-      };
-    };
+    home.file.".env.d/70-dev.sh".source = ./zsh/dev.sh;
 
     programs = {
       # enable starship
@@ -35,7 +30,6 @@ in {
             find = "noglob find";
           }
           // lib.optionalAttrs isDarwin {
-            brew-edit = "$EDITOR $HOMEBREW_BUNDLE_FILE";
             brew-upgrade = "brew update && brew upgrade && brew cleanup && brew doctor";
           };
 

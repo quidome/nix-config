@@ -21,6 +21,8 @@ just switch
 
 The MacBook (`neo`) uses nix-darwin, with home-manager for the few programs its host file
 picks (now bat, Ghostty, git, the GPG agent, helix, htop, starship, zellij and zsh); the other dotfiles stay with chezmoi.
+Its Homebrew list is in `hosts/neo/system.nix`; a switch installs what is missing, but does not
+upgrade or remove anything.
 Determinate Nix manages Nix itself. The first switch runs nix-darwin from the flake:
 
 ```sh
