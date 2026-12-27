@@ -87,8 +87,7 @@
         ];
       };
 
-    # macOS hosts: home-manager loads only the modules the host picks;
-    # the other dotfiles stay with chezmoi for now.
+    # macOS hosts: home-manager loads only the modules the host picks.
     mkDarwinHost = user: host:
       inputs.nix-darwin.lib.darwinSystem {
         modules = [

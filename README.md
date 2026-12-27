@@ -19,8 +19,10 @@ just switch
 
 ## macOS
 
-The MacBook (`neo`) uses nix-darwin, with home-manager for the few programs its host file
-picks (now bash, bat, Ghostty, git, the GPG agent, helix, htop, starship, zellij and zsh); the other dotfiles stay with chezmoi.
+The MacBook (`neo`) uses nix-darwin, with home-manager for the programs its host file picks
+(now bash, bat, Ghostty, git, the GPG agent, helix, htop, starship, zellij and zsh).
+One file is made by hand: `~/.shellrc.d/43-session-secrets.sh` reads tokens from gopass. After a new
+install, copy it from the private dotfiles repository; without it the shells work, but have no tokens.
 Its Homebrew list is in `hosts/neo/system.nix`; a switch installs what is missing, but does not
 upgrade or remove anything.
 Determinate Nix manages Nix itself. The first switch runs nix-darwin from the flake:

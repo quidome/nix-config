@@ -79,7 +79,6 @@
 
     brews = [
       "bash"
-      "chezmoi"
       "gnupg" # newer than nixpkgs; see modules/home/programs/gpg.nix
       "poppler"
       "rtk"

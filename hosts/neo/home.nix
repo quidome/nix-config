@@ -1,14 +1,14 @@
 {config, ...}: let
   home = config.home.homeDirectory;
 
-  # Tokens from gopass; chezmoi owns this file.
+  # Tokens from gopass; the file is made by hand, see README.md.
   sessionSecrets = ''
     if [ -r "$HOME/.shellrc.d/43-session-secrets.sh" ]; then
       . "$HOME/.shellrc.d/43-session-secrets.sh"
     fi
   '';
 in {
-  # Only the modules this Mac uses; the other dotfiles stay with chezmoi.
+  # Only the modules this Mac uses.
   imports = [
     ./home-vars.nix
     ../../modules/home/programs/bash.nix

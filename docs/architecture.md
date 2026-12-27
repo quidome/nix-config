@@ -25,8 +25,8 @@ flake.nix ── mkHost user host
 macOS hosts use a second, much smaller builder: `mkDarwinHost user host` builds a nix-darwin
 configuration (`darwinConfigurations`) from `hosts/<host>/system.nix`, with home-manager as a
 nix-darwin module. Home-manager loads only `modules/home/settings.nix` and `hosts/<host>/home.nix`,
-which imports the single program modules the host wants (now: helix, zellij). The other dotfiles on macOS
-stay with chezmoi, which skips the files home-manager owns (`.chezmoiignore` in the dotfiles repo).
+which imports the single program modules the host wants. The script that reads tokens from gopass
+is not in this repository, because it names places in the password store; see `README.md`.
 Determinate Nix manages Nix itself there, so the host sets `nix.enable = false`.
 
 The host's choices are read twice, once by the system and once by home-manager, so both sides
