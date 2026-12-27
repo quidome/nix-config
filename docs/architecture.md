@@ -59,7 +59,8 @@ Inputs: `nixpkgs` (stable release), `unstable` (for single packages, passed as `
 
 Hosts now: `nimbus` (laptop, GNOME), `bea` (desktop, GNOME), `truce` (laptop, GNOME; not
 installed from this repository now, it runs another Linux distribution), and `neo` (MacBook,
-nix-darwin: Touch ID for `sudo`; home-manager for helix and zellij only). No host runs niri now.
+nix-darwin: Touch ID for `sudo`; home-manager for Ghostty, the GPG agent, helix, starship and
+zellij only). No host runs niri now.
 
 ## Patterns to follow
 - **A host chooses, modules implement.** `hosts/<host>/shared.nix` sets only `settings.*`. A host
