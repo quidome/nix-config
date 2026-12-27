@@ -87,10 +87,26 @@
         ];
       };
 
-    # macOS hosts: system settings only; dotfiles stay with chezmoi for now.
-    mkDarwinHost = host:
+    # macOS hosts: home-manager loads only the modules the host picks;
+    # the other dotfiles stay with chezmoi for now.
+    mkDarwinHost = user: host:
       inputs.nix-darwin.lib.darwinSystem {
-        modules = [./hosts/${host}/system.nix];
+        modules = [
+          ./hosts/${host}/system.nix
+          inputs.home-manager.darwinModules.home-manager
+          {
+            users.users.${user}.home = "/Users/${user}";
+            home-manager = {
+              backupFileExtension = "backup";
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.${user}.imports = [
+                ./modules/home/settings.nix
+                ./hosts/${host}/home.nix
+              ];
+            };
+          }
+        ];
       };
   in {
     formatter.${system} = pkgs.alejandra;
@@ -131,7 +147,7 @@
     };
 
     darwinConfigurations = {
-      neo = mkDarwinHost "neo";
+      neo = mkDarwinHost "quidome" "neo";
     };
 
     nixosConfigurations = {
