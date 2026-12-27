@@ -1,5 +1,6 @@
 {
   imports = [
+    ./bash.nix
     ./bat.nix
     ./emacs.nix
     ./ghostty.nix

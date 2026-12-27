@@ -25,6 +25,11 @@
 
     # git
     gh
+    (writeShellApplication {
+      name = "git-all";
+      runtimeInputs = [fd];
+      text = builtins.readFile ../../scripts/git-all.sh;
+    })
     git-crypt
     gitui
 

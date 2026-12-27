@@ -1,9 +1,17 @@
 {config, ...}: let
   home = config.home.homeDirectory;
+
+  # Tokens from gopass; chezmoi owns this file.
+  sessionSecrets = ''
+    if [ -r "$HOME/.shellrc.d/43-session-secrets.sh" ]; then
+      . "$HOME/.shellrc.d/43-session-secrets.sh"
+    fi
+  '';
 in {
   # Only the modules this Mac uses; the other dotfiles stay with chezmoi.
   imports = [
     ./home-vars.nix
+    ../../modules/home/programs/bash.nix
     ../../modules/home/programs/bat.nix
     ../../modules/home/programs/ghostty.nix
     ../../modules/home/programs/git.nix
@@ -31,10 +39,28 @@ in {
       TESTCONTAINERS_RYUK_DISABLED = "true";
     };
 
+    shellAliases = {
+      k = "kubectl";
+      kc = "kubectx";
+      kn = "kubens";
+    };
+
     stateVersion = "26.11";
   };
 
   programs = {
+    bash = {
+      enable = true;
+      initExtra = ''
+        # Java versions
+        if command -v jenv >/dev/null 2>&1; then
+          eval "$(jenv init - bash)"
+        fi
+
+        ${sessionSecrets}
+      '';
+    };
+
     bat.enable = true;
 
     direnv = {
@@ -95,12 +121,6 @@ in {
     zsh = {
       enable = true;
 
-      shellAliases = {
-        k = "kubectl";
-        kc = "kubectx";
-        kn = "kubens";
-      };
-
       initContent = ''
         unsetopt beep
 
@@ -109,10 +129,7 @@ in {
           eval "$(jenv init -)"
         fi
 
-        # Tokens from gopass; chezmoi owns this file.
-        if [ -r "$HOME/.shellrc.d/43-session-secrets.sh" ]; then
-          . "$HOME/.shellrc.d/43-session-secrets.sh"
-        fi
+        ${sessionSecrets}
       '';
     };
   };
