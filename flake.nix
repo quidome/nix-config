@@ -92,6 +92,7 @@
     mkDarwinHost = user: host:
       inputs.nix-darwin.lib.darwinSystem {
         modules = [
+          {_module.args.pkgsUnstable = inputs.unstable.legacyPackages.aarch64-darwin;}
           ./hosts/${host}/system.nix
           inputs.home-manager.darwinModules.home-manager
           {

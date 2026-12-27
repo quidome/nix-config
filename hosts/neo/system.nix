@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  pkgsUnstable,
+  ...
+}: {
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   # Determinate Nix manages the Nix installation and daemon.
@@ -56,6 +60,9 @@
     go
     shellcheck
     taplo
+
+    # coding agents
+    pkgsUnstable.pi-coding-agent
 
     # checks of this repository
     alejandra
