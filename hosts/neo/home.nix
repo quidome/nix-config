@@ -3,7 +3,10 @@
 in {
   # Only the modules this Mac uses; the other dotfiles stay with chezmoi.
   imports = [
+    ./home-vars.nix
+    ../../modules/home/programs/bat.nix
     ../../modules/home/programs/ghostty.nix
+    ../../modules/home/programs/git.nix
     ../../modules/home/programs/gpg.nix
     ../../modules/home/programs/helix
     ../../modules/home/programs/starship.nix
@@ -32,6 +35,8 @@ in {
   };
 
   programs = {
+    bat.enable = true;
+
     direnv = {
       enable = true;
       nix-direnv.enable = true;
@@ -46,7 +51,44 @@ in {
     };
 
     ghostty.enable = true;
+
+    git = {
+      enable = true;
+      ignores = [
+        ".*.un~"
+        "setup/Gemfile.lock"
+        "*~"
+        ".rbenv-gemsets"
+        ".vscode"
+        ".idea"
+        "*.iml"
+        ".directory"
+        ".ruby-version"
+        ".ruby-gemset"
+        ".venv"
+        ".envrc"
+        ".zed"
+        "**/.claude/settings.local.json"
+        "workflow"
+        ".DS_Store"
+        "tasks/"
+      ];
+      settings.alias = {
+        cleanup-branches = "!git branch --merged main | grep -Ev '^\\*|^\\s*main$' | xargs git branch -d";
+        cleanup-branches-force = "!git branch | grep -Ev '^\\*|^\\s*main$' | xargs git branch -D";
+      };
+    };
+
     helix.enable = true;
+
+    htop = {
+      enable = true;
+      settings = {
+        fields = [0 48 17 18 38 39 2 46 47 49 1];
+        show_program_path = true;
+      };
+    };
+
     zellij.enable = true;
     zoxide.enable = true;
 

@@ -2,9 +2,7 @@
   config,
   lib,
   ...
-}: let
-  c = import ../theme/palette.nix config.settings.theme;
-in {
+}: {
   home = {
     sessionPath = [
       "${config.home.homeDirectory}/.local/bin"
@@ -12,13 +10,7 @@ in {
     ];
   };
   programs = {
-    bat = {
-      enable = true;
-      config = {
-        style = "header,snip";
-        theme = "Catppuccin ${c.flavorTitle}";
-      };
-    };
+    bat.enable = true;
 
     eza = {
       enable = true;

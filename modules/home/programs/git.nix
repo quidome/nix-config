@@ -19,7 +19,8 @@ in {
       settings = {
         branch.autosetuprebase = "always";
         color.ui = "auto";
-        core.excludesfile = "${config.home.homeDirectory}/.gitignore_global";
+        # A list in programs.git.ignores goes to the file that git reads by default.
+        core.excludesfile = lib.mkIf (cfg.ignores == []) "${config.home.homeDirectory}/.gitignore_global";
         init.defaultBranch = "main";
         pull.rebase = true;
         push.autoSetupRemote = true;
