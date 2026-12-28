@@ -16,14 +16,24 @@ in {
       enable = true;
       workspace.colorScheme = colorScheme;
       workspace.splashScreen.theme = "None";
-      configFile.kdeglobals.KDE.AnimationDurationFactor = 0.75;
-      configFile.kwinrc = {
-        # No screen edge actions: 9 means "no action"; overview on the top-left corner is the only default.
-        "Effect-overview".BorderActivate = 9;
-        Windows.FocusPolicy = "FocusFollowsMouse";
-        TabBox = {
-          LayoutName = "big_icons";
-          HighlightWindows = false;
+      configFile = {
+        kdeglobals.KDE.AnimationDurationFactor = 0.75;
+        kwinrc = {
+          # No screen edge actions: 9 means "no action"; overview on the top-left corner is the only default.
+          "Effect-overview".BorderActivate = 9;
+          Windows.FocusPolicy = "FocusFollowsMouse";
+          TabBox = {
+            LayoutName = "big_icons";
+            HighlightWindows = false;
+          };
+        };
+        # KWin defaults for every device of a type; the plasma-manager options are per device only.
+        kcminputrc = {
+          "Libinput/Defaults/Pointer" = {
+            LeftHanded = true;
+            NaturalScroll = true;
+          };
+          "Libinput/Defaults/Touchpad".NaturalScroll = true;
         };
       };
       input.keyboard = {
