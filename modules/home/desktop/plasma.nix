@@ -36,9 +36,21 @@ in {
           "Libinput/Defaults/Touchpad".NaturalScroll = true;
         };
       };
-      input.keyboard = {
-        repeatDelay = 300;
-        repeatRate = 30;
+      input = {
+        keyboard = {
+          repeatDelay = 300;
+          repeatRate = 30;
+        };
+        # This right-handed mouse reverses its wheel in hardware, so it opts out of the defaults above.
+        mice = [
+          {
+            name = "Microsoft Microsoft® Nano Transceiver v2.0 Mouse";
+            vendorId = "045e";
+            productId = "0800";
+            leftHanded = false;
+            naturalScroll = false;
+          }
+        ];
       };
     };
   };
