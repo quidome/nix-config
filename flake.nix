@@ -38,7 +38,7 @@
         config = {
           allowUnfree = true;
           # Marked insecure only for private repos (unencrypted node traffic); used for public `rad clone`.
-          permittedInsecurePackages = ["radicle-node-1.10.3"];
+          permittedInsecurePackages = ["radicle-node-1.11.0"];
         };
       };
 
