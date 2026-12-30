@@ -25,6 +25,11 @@ in {
         theme = "catppuccin-${c.flavor}";
         default_layout = "layout";
         show_startup_tips = false;
+        # Zellij's own window (`zellij terminal`); same font as Ghostty.
+        terminal = {
+          font = config.settings.monoFont;
+          font_size = 12;
+        };
       };
     };
 
