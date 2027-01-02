@@ -17,7 +17,6 @@ in {
         gitui
         lazygit
         mani
-        radicle-node
 
         # devops tooling
         cilium-cli
