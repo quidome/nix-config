@@ -37,7 +37,8 @@ in {
         gcc
         ktlint
         pandoc
-        python3
+        # Temporary: the docs of 3.14.11 do not build (nixpkgs issue 607229)
+        (removeAttrs python3 ["doc"])
         rustup
         shellcheck
         temurin-bin-21
